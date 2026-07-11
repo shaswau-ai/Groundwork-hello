@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Groundwork — Your Cultural Growth Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+:root{
+  --red:#E31B1B;--black:#111111;--ink:#1A1A1A;
+  --rule:#E0E0E0;--rule-light:#EFEFEF;
+  --muted:#666666;--mid:#3A3A3A;--paper:#F7F6F4;--white:#FFFFFF;
+}
+html,body{background:var(--white);color:var(--ink);font-family:"Be Vietnam Pro",sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* INTRO */
+#intro{position:fixed;inset:0;background:#111;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity 0.8s ease;}
+.i-stage{position:relative;width:88vw;max-width:380px;height:68px;display:flex;align-items:center;justify-content:center;}
+.i-dot{position:absolute;border-radius:50%;background:#E31B1B;width:0;height:0;transform:translate(-50%,-50%);left:50%;top:50%;}
+.i-logo{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;opacity:0;transition:opacity 0.7s ease;}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;flex-direction:column;background:var(--white);}
+.screen.active{display:flex;animation:fadeIn 0.6s ease forwards;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* LOGO */
+.logo{height:34px;width:auto;display:block;}
+
+/* SHARED */
+.eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);font-weight:500;display:flex;align-items:center;gap:10px;}
+.eyebrow-rule{width:20px;height:1px;background:var(--red);flex-shrink:0;}
+.btn-red{display:flex;align-items:center;justify-content:center;width:100%;padding:17px 28px;background:var(--red);color:#fff;border:none;border-radius:4px;font-family:"Be Vietnam Pro",sans-serif;font-size:15px;font-weight:500;letter-spacing:0.04em;cursor:pointer;transition:opacity 0.2s;}
+.btn-red:hover{opacity:0.88;}
+.btn-red:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* S1 */
+#s1{background:#111;position:relative;overflow:hidden;height:100vh;height:100dvh;}
+.s1-nav{padding:20px 28px 0;display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;flex-shrink:0;}
+.s1-nav-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.25);}
+.s1-bg{position:absolute;font-family:"DM Serif Display",serif;font-style:italic;font-size:clamp(110px,40vw,200px);color:rgba(227,27,27,0.04);user-select:none;pointer-events:none;line-height:1;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;z-index:1;}
+.s1-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 52px;position:relative;z-index:2;}
+.s1-tag{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(227,27,27,0.8);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.s1-tag-rule{width:20px;height:1px;background:rgba(227,27,27,0.7);}
+.s1-hed{font-size:clamp(36px,9vw,50px);font-weight:400;letter-spacing:-0.04em;line-height:1.03;color:#fff;margin-bottom:16px;max-width:340px;}
+.s1-hed em{font-family:"DM Serif Display",serif;font-style:italic;font-weight:400;color:var(--red);}
+.s1-sub{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.75;max-width:340px;margin-bottom:36px;font-weight:300;}
+.s1-cta{max-width:400px;}
+.s1-micro{font-size:11px;color:rgba(255,255,255,0.2);margin-top:14px;letter-spacing:0.08em;text-align:center;}
+
+/* S2 */
+#s2{overflow-y:auto;padding-bottom:60px;}
+.s2-nav{padding:28px 28px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);}
+.s2-date{font-size:11px;color:var(--muted);letter-spacing:0.04em;}
+.s2-intro{padding:28px 28px 24px;border-bottom:1px solid var(--rule);}
+.s2-hed{font-size:clamp(28px,8vw,38px);font-weight:400;letter-spacing:-0.03em;line-height:1.06;margin:14px 0 12px;}
+.s2-hed em{font-family:"DM Serif Display",serif;font-style:italic;font-weight:400;}
+.s2-sub{font-size:15px;color:var(--muted);line-height:1.75;font-weight:300;}
+
+.intel-card{margin:24px 28px 0;border:1px solid var(--rule);border-radius:3px;overflow:hidden;}
+.intel-top{padding:14px 20px;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;}
+.intel-live{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);font-weight:500;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.7)}}
+.intel-tag{font-size:10px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;}
+.intel-body{padding:22px;min-height:120px;}
+.intel-load{height:2px;background:var(--rule);border-radius:2px;overflow:hidden;margin-bottom:14px;}
+.intel-load-bar{height:100%;background:var(--red);width:28%;animation:sweep 1.8s ease-in-out infinite;}
+@keyframes sweep{0%{transform:translateX(-200%)}100%{transform:translateX(500%)}}
+.intel-text{font-size:16px;line-height:1.8;color:var(--ink);font-weight:300;}
+.intel-text.dim{color:var(--muted);font-style:italic;font-size:14px;}
+.cursor{display:inline-block;width:2px;height:15px;background:var(--red);vertical-align:middle;margin-left:1px;animation:blink 1s step-end infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.intel-src{font-size:10px;color:var(--muted);margin-top:14px;letter-spacing:0.06em;text-transform:uppercase;}
+
+.intel-ctx{margin:20px 28px 0;padding:20px;background:var(--paper);border-radius:3px;}
+.intel-ctx p{font-size:15px;color:var(--mid);line-height:1.8;font-weight:300;}
+.intel-ctx strong{color:var(--ink);font-weight:500;}
+
+.stats{margin:24px 28px 0;}
+.stats-lbl{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.stats-lbl::after{content:"";flex:1;height:1px;background:var(--rule);}
+.stat{padding:14px 0;border-bottom:1px solid var(--rule-light);display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;}
+.stat:last-child{border-bottom:none;}
+.stat-body{font-size:15px;color:var(--mid);line-height:1.7;font-weight:300;}
+.stat-body strong{color:var(--ink);font-weight:600;}
+.stat-src{font-size:10px;color:#BBBBBB;letter-spacing:0.04em;white-space:nowrap;}
+.s2-cta{padding:24px 28px 0;}
+
+/* S3 */
+#s3{overflow-y:auto;padding-bottom:60px;}
+.s3-nav{padding:28px 28px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);}
+.s3-intro{padding:28px 28px 24px;border-bottom:1px solid var(--rule);}
+.s3-hed{font-size:clamp(28px,8vw,38px);font-weight:400;letter-spacing:-0.03em;line-height:1.06;margin:14px 0 12px;}
+.s3-hed em{font-family:"DM Serif Display",serif;font-style:italic;font-weight:400;color:var(--red);}
+.s3-sub{font-size:15px;color:var(--muted);line-height:1.75;font-weight:300;}
+.form{padding:24px 28px 0;}
+.field{margin-bottom:20px;}
+.field label{display:block;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:9px;}
+.field input,.field textarea{width:100%;background:#fff;border:1.5px solid var(--rule);border-radius:4px;color:var(--ink);font-family:"Be Vietnam Pro",sans-serif;font-size:15px;font-weight:300;padding:14px 16px;outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+.field input:focus,.field textarea:focus{border-color:var(--ink);}
+.field input::placeholder,.field textarea::placeholder{color:#C8C8C8;}
+.field textarea{resize:none;height:96px;line-height:1.65;}
+.field-hint{font-size:11px;color:#BBBBBB;margin-top:7px;line-height:1.5;}
+.form-cta{padding:8px 28px 0;}
+.privacy{font-size:11px;color:#BBBBBB;text-align:center;margin-top:12px;line-height:1.5;}
+
+/* S4 */
+#s4{background:#111;align-items:center;justify-content:center;text-align:center;padding:48px 28px;}
+.gen-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid rgba(255,255,255,0.1);border-radius:100px;margin-bottom:44px;}
+.gen-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1s ease-in-out infinite;}
+.gen-pill-txt{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.gen-brand{font-size:clamp(24px,7vw,34px);font-weight:500;letter-spacing:-0.02em;color:#fff;margin-bottom:14px;}
+.gen-status{font-size:13px;color:rgba(255,255,255,0.3);font-weight:300;min-height:20px;margin-bottom:8px;}
+.gen-timer{font-size:12px;color:rgba(255,255,255,0.15);font-variant-numeric:tabular-nums;margin-bottom:36px;}
+.prog-track{width:200px;height:1px;background:rgba(255,255,255,0.08);margin:0 auto;}
+.prog-fill{height:100%;background:var(--red);width:0%;transition:width 0.4s ease;}
+
+/* S5 */
+#s5{overflow-y:auto;padding-bottom:80px;}
+.s5-nav{padding:28px 28px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);}
+.s5-meta{font-size:11px;color:var(--muted);letter-spacing:0.04em;}
+
+.exec{padding:28px 28px 24px;border-bottom:1px solid var(--rule);}
+.exec-doc{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.exec-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);font-weight:500;margin-bottom:12px;}
+.exec-brand{font-size:clamp(34px,10vw,46px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--ink);margin-bottom:8px;}
+.exec-sub{font-size:15px;color:var(--muted);font-family:"DM Serif Display",serif;font-style:italic;margin-bottom:24px;}
+.exec-finding{padding:20px;background:var(--paper);border-radius:3px;border-left:3px solid var(--red);margin-bottom:20px;}
+.exec-finding-lbl{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--red);font-weight:500;margin-bottom:8px;}
+.exec-finding-txt{font-size:15px;line-height:1.75;color:var(--ink);font-weight:400;}
+.exec-highlights{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.exec-hi{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px;border:1px solid var(--rule);border-radius:3px;}
+.exec-hi-num{font-size:10px;color:var(--red);font-weight:500;letter-spacing:0.1em;padding-top:2px;white-space:nowrap;}
+.exec-hi-txt{font-size:15px;color:var(--mid);line-height:1.7;font-weight:300;}
+.exec-hi-txt strong{color:var(--ink);font-weight:500;}
+
+.dl-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 28px;background:var(--red);color:#fff;border:none;border-radius:4px;font-family:"Be Vietnam Pro",sans-serif;font-size:15px;font-weight:500;letter-spacing:0.04em;cursor:pointer;transition:opacity 0.2s;}
+.dl-btn:hover{opacity:0.88;}
+
+.book-sec{padding:24px 28px 0;}
+.book-divider{height:1px;background:var(--rule);margin-bottom:20px;}
+.book-note{font-size:13px;color:var(--muted);text-align:center;margin-bottom:16px;line-height:1.6;font-weight:300;}
+.book-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:17px;background:var(--ink);color:#fff;border:none;border-radius:4px;font-family:"Be Vietnam Pro",sans-serif;font-size:15px;font-weight:500;letter-spacing:0.04em;cursor:pointer;transition:opacity 0.2s;text-decoration:none;}
+.book-btn:hover{opacity:0.8;}
+
+.brief-footer{padding:24px 28px 0;margin-top:24px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;}
+.brief-footer-contact{font-size:11px;color:var(--muted);letter-spacing:0.04em;}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="api-debug" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#E31B1B;color:white;font-size:11px;padding:8px 12px;z-index:99999;font-family:monospace;"></div>
+<div id="intro">
+  <div class="i-stage">
+    <div class="i-dot" id="i-dot"></div>
+    <div id="i-logo" style="
+  position:absolute;
+  left:0;top:50%;transform:translateY(-50%);
+  width:100%;
+  opacity:0;
+  transition:opacity 0.7s ease;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:0;
+  line-height:1;
+">
+  <span style="font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;font-size:clamp(42px,11vw,56px);color:#FFFFFF;letter-spacing:-0.04em;">Ground</span><span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:clamp(35px,9.1vw,46px);letter-spacing:-0.02em;color:#FFFFFF;margin-left:-5px;">work</span><span style="width:9px;height:9px;border-radius:50%;background:#E31B1B;display:inline-block;margin-left:3px;margin-bottom:8px;flex-shrink:0;"></span>
+</div>
+  </div>
+</div>
+
+<!-- S1 -->
+<div class="screen active" id="s1">
+  <div class="s1-nav">
+    <div style="display:inline-flex;align-items:baseline;gap:0;line-height:1;">
+  <span style="font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;font-size:22px;color:#FFFFFF;letter-spacing:-0.04em;">Ground</span><span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:18px;letter-spacing:-0.02em;color:#FFFFFF;margin-left:-3px;">work</span><span style="width:5px;height:5px;border-radius:50%;background:#E31B1B;display:inline-block;margin-left:2px;margin-bottom:4px;flex-shrink:0;"></span>
+</div>
+    <span class="s1-nav-label">The Cultural Intelligence Agency</span>
+  </div>
+  <div class="s1-bg" id="s1-bg" style="opacity:0;transition:opacity 0.5s ease;">Culture.</div>
+  <div class="s1-body">
+    <div class="s1-tag"><span class="s1-tag-rule"></span>Culture. Intelligence. Results.</div>
+    <h1 class="s1-hed">Culture is your next<br><em>growth lever.</em></h1>
+    <p class="s1-sub">Culture moves first. Groundwork helps you understand it, earn a place in it, and grow because of it. You scanned the card. What happens next will show you how.</p>
+    <div class="s1-cta">
+      <button class="btn-red" onclick="goTo('s2')">See your growth opportunity &rarr;</button>
+      <div class="s1-micro">Takes about 90 seconds.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S2: INTEL + FORM COMBINED -->
+<div class="screen" id="s2">
+  <div class="s2-nav">
+    <div style="display:inline-flex;align-items:baseline;gap:0;line-height:1;">
+  <span style="font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;font-size:22px;color:#1A1A1A;letter-spacing:-0.04em;">Ground</span><span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:18px;letter-spacing:-0.02em;color:#1A1A1A;margin-left:-3px;">work</span><span style="width:5px;height:5px;border-radius:50%;background:#E31B1B;display:inline-block;margin-left:2px;margin-bottom:4px;flex-shrink:0;"></span>
+</div>
+    <div class="s2-date" id="intel-date">—</div>
+  </div>
+
+  <!-- Intel section -->
+  <div class="s2-intro">
+    <div class="eyebrow"><span class="eyebrow-rule"></span>Agent 01 — Cultural Intelligence</div>
+    <h2 class="s2-hed">The market<br>is moving <em>right now.</em></h2>
+  </div>
+  <div class="intel-card">
+    <div class="intel-top">
+      <div class="intel-live"><div class="live-dot"></div><span id="insight-cat">Scanning…</span></div>
+      <div class="intel-tag">Live</div>
+    </div>
+    <div class="intel-body">
+      <div id="load-wrap"><div class="intel-load"><div class="intel-load-bar"></div></div></div>
+      <p class="intel-text dim" id="insight-text">Agent 01 is pulling today's most relevant cultural signal…</p>
+      <div class="intel-src" id="insight-src"></div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div style="margin:28px 28px 0;height:1px;background:var(--rule);"></div>
+
+  <!-- Form section -->
+  <div style="padding:24px 28px 0;">
+    <div class="eyebrow" style="margin-bottom:14px;"><span class="eyebrow-rule"></span>Agent 02 — Your Brief</div>
+    <p style="font-size:15px;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:20px;">Tell us about your brand. Agent 02 builds your Cultural Growth Brief in real time.</p>
+  </div>
+  <div class="form" style="padding-top:0;">
+    <div class="field">
+      <label for="f-name">Your name</label>
+      <input type="text" id="f-name" placeholder="First and last name">
+    </div>
+    <div class="field">
+      <label for="f-brand">Brand or company</label>
+      <input type="text" id="f-brand" placeholder="Brand or company name">
+    </div>
+    <div class="field">
+      <label for="f-industry">Industry or category</label>
+      <input type="text" id="f-industry" placeholder="e.g. Financial Services, CPG, Automotive…">
+    </div>
+  </div>
+  <div class="form-cta">
+    <button class="btn-red" id="s2-submit" onclick="generateBrief()" disabled>Build my brief &rarr;</button>
+    <div class="privacy">Groundwork may follow up based on your brief.</div>
+  </div>
+  <div style="padding-bottom:48px;"></div>
+</div>
+
+<!-- S4 -->
+<div class="screen" id="s4">
+  <div style="padding:28px 28px 0;width:100%;display:flex;justify-content:flex-start;">
+    <div style="display:inline-flex;align-items:baseline;gap:0;line-height:1;">
+  <span style="font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;font-size:22px;color:#FFFFFF;letter-spacing:-0.04em;">Ground</span><span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:18px;letter-spacing:-0.02em;color:#FFFFFF;margin-left:-3px;">work</span><span style="width:5px;height:5px;border-radius:50%;background:#E31B1B;display:inline-block;margin-left:2px;margin-bottom:4px;flex-shrink:0;"></span>
+</div>
+  </div>
+  <div class="gen-pill"><div class="gen-pill-dot"></div><div class="gen-pill-txt">Groundwork Agent 02</div></div>
+  <div class="gen-brand" id="gen-brand">Your Brand</div>
+  <div class="gen-status" id="gen-status">Researching your brand and category…</div>
+  <div class="gen-timer" id="gen-timer">0.0s</div>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+</div>
+
+<!-- S5 -->
+<div class="screen" id="s5">
+  <div class="s5-nav">
+    <div style="display:inline-flex;align-items:baseline;gap:0;line-height:1;">
+  <span style="font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;font-size:22px;color:#1A1A1A;letter-spacing:-0.04em;">Ground</span><span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:18px;letter-spacing:-0.02em;color:#1A1A1A;margin-left:-3px;">work</span><span style="width:5px;height:5px;border-radius:50%;background:#E31B1B;display:inline-block;margin-left:2px;margin-bottom:4px;flex-shrink:0;"></span>
+</div>
+    <div class="s5-meta" id="s5-meta">—</div>
+  </div>
+  <div class="exec">
+    <div class="exec-doc">Cultural Growth Brief</div>
+    <div class="exec-eyebrow" id="exec-eyebrow">—</div>
+    <div class="exec-brand" id="exec-brand">—</div>
+    <div class="exec-sub" id="exec-sub">—</div>
+    <div class="exec-finding">
+      <div class="exec-finding-lbl">Key Finding</div>
+      <div class="exec-finding-txt" id="exec-finding">—</div>
+    </div>
+    <div class="exec-highlights" id="exec-highlights"></div>
+    <button class="dl-btn" onclick="downloadBrief()">&#8595; Download full brief</button>
+  </div>
+  <div class="book-sec">
+    <div class="book-divider"></div>
+    <div class="book-note">This is what Groundwork sees in 90 seconds. Imagine what we see in 90 days.</div>
+    <a href="#" id="book-link" class="book-btn">Book a discovery call &rarr;</a>
+  </div>
+  <div class="brief-footer">
+    <div style="display:inline-flex;align-items:baseline;gap:0;line-height:1;">
+  <span style="font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;font-size:22px;color:#1A1A1A;letter-spacing:-0.04em;">Ground</span><span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:18px;letter-spacing:-0.02em;color:#1A1A1A;margin-left:-3px;">work</span><span style="width:5px;height:5px;border-radius:50%;background:#E31B1B;display:inline-block;margin-left:2px;margin-bottom:4px;flex-shrink:0;"></span>
+</div>
+    <div class="brief-footer-contact">hello@groundwork.agency</div>
+  </div>
+</div>
+
+<!-- PDF TEMPLATE (hidden) -->
+<div id="pdf-tpl" style="display:none;position:fixed;left:-9999px;top:0;width:780px;background:white;font-family:'Be Vietnam Pro',sans-serif;color:#1A1A1A;padding:56px;">
+  <div style="padding-bottom:36px;border-bottom:3px solid #E31B1B;margin-bottom:44px;display:flex;justify-content:space-between;align-items:flex-start;">
+    <div>
+      <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#888;margin-bottom:8px;">Cultural Growth Brief</div>
+      <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#E31B1B;font-weight:500;margin-bottom:12px;" id="pdf-eyebrow">—</div>
+      <div style="font-size:48px;font-weight:600;letter-spacing:-0.04em;line-height:1;color:#1A1A1A;margin-bottom:10px;" id="pdf-brand">—</div>
+      <div style="font-size:16px;color:#888;font-family:'Times New Roman',Times,serif;font-style:italic;" id="pdf-sub">—</div>
+    </div>
+    <div style="display:inline-flex;align-items:baseline;gap:0;line-height:1;">
+  <span style="font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;font-size:22px;color:#1A1A1A;letter-spacing:-0.04em;">Ground</span><span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:400;font-size:18px;letter-spacing:-0.02em;color:#1A1A1A;margin-left:-3px;">work</span><span style="width:5px;height:5px;border-radius:50%;background:#E31B1B;display:inline-block;margin-left:2px;margin-bottom:4px;flex-shrink:0;"></span>
+</div>
+  </div>
+  <div style="display:flex;gap:28px;margin-bottom:44px;padding-bottom:20px;border-bottom:1px solid #E0E0E0;">
+    <div style="font-size:11px;color:#AAAAAA;letter-spacing:0.06em;">Prepared for <span id="pdf-recip" style="color:#1A1A1A;font-weight:500;">—</span></div>
+    <div style="font-size:11px;color:#AAAAAA;letter-spacing:0.06em;" id="pdf-date">—</div>
+    <div style="font-size:11px;color:#AAAAAA;letter-spacing:0.06em;">Groundwork Agency</div>
+  </div>
+  <div id="pdf-sections"></div>
+  <div style="background:#F7F6F4;padding:24px;border-radius:3px;margin-top:32px;">
+    <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#888;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #E0E0E0;">Market Context — Groundwork Data Spine</div>
+    <div style="font-size:13px;color:#3A3A3A;line-height:1.7;font-weight:300;display:grid;gap:8px;">
+      <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;border-bottom:1px solid #EFEFEF;"><span><strong style="color:#1A1A1A;">$7T</strong> combined U.S. buying power — Black, Hispanic, AAPI consumers.</span><span style="font-size:10px;color:#CCC;white-space:nowrap;">Selig Center</span></div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;border-bottom:1px solid #EFEFEF;"><span><strong style="color:#1A1A1A;">65%</strong> of all U.S. market growth driven by multicultural consumers.</span><span style="font-size:10px;color:#CCC;white-space:nowrap;">Nielsen</span></div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;border-bottom:1px solid #EFEFEF;"><span><strong style="color:#1A1A1A;">3.6×</strong> higher purchase intent from culturally relevant advertising.</span><span style="font-size:10px;color:#CCC;white-space:nowrap;">Nielsen Multicultural</span></div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;border-bottom:1px solid #EFEFEF;"><span><strong style="color:#1A1A1A;">&lt;5%</strong> of average brand budgets reach 43% of U.S. population and 65% of its growth.</span><span style="font-size:10px;color:#CCC;white-space:nowrap;">ANA</span></div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;"><span><strong style="color:#1A1A1A;">36%</strong> profitability outperformance for authentic multicultural marketing investment.</span><span style="font-size:10px;color:#CCC;white-space:nowrap;">McKinsey</span></div>
+    </div>
+  </div>
+  <div style="margin-top:32px;padding:28px;border:1px solid #E0E0E0;border-top:3px solid #E31B1B;">
+    <div style="font-size:17px;font-weight:500;letter-spacing:-0.02em;line-height:1.4;color:#1A1A1A;margin-bottom:12px;">This is what Groundwork sees in 90 seconds. Imagine what we see in 90 days.</div>
+    <div style="font-size:13px;color:#3A3A3A;line-height:1.8;font-weight:300;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #EFEFEF;">Groundwork exists to help brands make better cultural decisions — the kind that earn you a place in culture rather than just a presence in it. We combine cultural expertise, intelligence systems, and AI-powered insights to help you understand the communities shaping where growth is headed.</div>
+    <div style="font-size:11px;color:#BBBBBB;line-height:1.65;">Built in real time by Groundwork Agent 02, informed by live research. hello@groundwork.agency</div>
+  </div>
+</div>
+
+<script>
+const ANTHROPIC_API_KEY = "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";
+const ANTHROPIC_API_KEY = "PASTE_YOUR_API_KEY_HERE";
+const AIRTABLE_BASE_ID = "YOUR_BASE_ID";
+const AIRTABLE_TABLE = "Briefs";
+const AIRTABLE_API_KEY = "YOUR_AIRTABLE_KEY";
+const BOOKING_URL = "https://calendly.com/groundwork-agency";
+
+const VARIANTS = {
+  opportunity:{
+    eyebrow:"Cultural Market Entry Assessment",
+    subline:"The market is ready. Are you?",
+    finding:"Your brand has a clear opening in one of the fastest-growing consumer markets in America.",
+    sections:[
+      {num:"01",label:"The Market That's Ready For You"},
+      {num:"02",label:"Who's Waiting For You"},
+      {num:"03",label:"What Authentic Entry Looks Like"},
+      {num:"04",label:"Your Inflection Point"},
+      {num:"05",label:"Your Highest-Impact Move"}
+    ]
+  },
+  growth:{
+    eyebrow:"Cultural Performance Diagnostic",
+    subline:"The investment is there. The return isn't. Yet.",
+    finding:"Your brand has made the investment — but cultural resonance requires more than presence.",
+    sections:[
+      {num:"01",label:"Where the Gap Is"},
+      {num:"02",label:"Where the Disconnect Lives"},
+      {num:"03",label:"What the Audience Is Actually Hearing"},
+      {num:"04",label:"The Realignment"},
+      {num:"05",label:"Your Next Move"}
+    ]
+  },
+  edge:{
+    eyebrow:"Cultural Competitive Intelligence",
+    subline:"The foundation is strong. The market has moved.",
+    finding:"Your brand has a documented history in multicultural markets — the question is whether your current strategy has kept pace.",
+    sections:[
+      {num:"01",label:"Where the Market Has Moved"},
+      {num:"02",label:"What Your History Doesn't Cover"},
+      {num:"03",label:"The Speed Gap"},
+      {num:"04",label:"Your Blind Spot"},
+      {num:"05",label:"What Winning Looks Like Now"}
+    ]
+  }
+};
+
+let currentBrief = {};
+let briefSections = [];
+
+// ── INTRO ANIMATION ──
+(function(){
+  const overlay = document.getElementById('intro');
+  const dot = document.getElementById('i-dot');
+  const logo = document.getElementById('i-logo');
+
+  function setDot(size, left, top){
+    dot.style.width = size+'px';
+    dot.style.height = size+'px';
+    dot.style.left = left;
+    dot.style.top = top;
+    dot.style.opacity = '1';
+  }
+
+  function animate(toSize, toLX, toLY, duration, cb){
+    const start = performance.now();
+    const fromSize = parseFloat(dot.style.width)||0;
+    const fromLX = parseFloat(dot.style.left)||50;
+    const fromLY = parseFloat(dot.style.top)||50;
+    function step(now){
+      const p = Math.min((now-start)/duration,1);
+      const e = p<0.5?2*p*p:-1+(4-2*p)*p;
+      const s = fromSize+(toSize-fromSize)*e;
+      dot.style.width = s+'px';
+      dot.style.height = s+'px';
+      dot.style.opacity = '1';
+      if(p<1) requestAnimationFrame(step);
+      else {dot.style.left=toLX;dot.style.top=toLY;if(cb)cb();}
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Start after brief pause
+  setTimeout(function(){
+    setDot(0,'50%','50%');
+    animate(14,'50%','50%',150,function(){
+      // Pulse 1
+      animate(78,'50%','50%',320,function(){
+        animate(12,'50%','50%',280,function(){
+          setTimeout(function(){
+            // Pulse 2
+            animate(78,'50%','50%',320,function(){
+              animate(12,'50%','50%',280,function(){
+                setTimeout(function(){
+                  // Pulse 3 — grow then morph into logo dot
+                  animate(78,'50%','50%',320,function(){
+                    // Morph to logo dot position
+                    const stage = dot.parentElement;
+                    const sw = stage.offsetWidth;
+                    // Logo dot sits at ~91% x, ~62% y of the logo image
+                    const targetX = 'calc(50% + '+(sw*0.455)+'px)';
+                    const targetY = 'calc(50% - 3px)';
+                    animate(7,targetX,targetY,400,function(){
+                      // Reveal logo
+                      // Show logo dot first (it's the morph target), then fade in full wordmark
+                      var logoDot = document.getElementById('i-logo-dot');
+                      if(logoDot) logoDot.style.opacity = '1';
+                      dot.style.opacity = '0';
+                      setTimeout(function(){
+                        logo.style.opacity = '1';
+                      }, 80);
+                      // Hold, then dismiss overlay
+                      setTimeout(function(){
+                        overlay.style.opacity = '0';
+                        var bg=document.getElementById('s1-bg'); if(bg)bg.style.opacity='1';
+                        setTimeout(function(){
+                          overlay.style.display = 'none';
+                        }, 850);
+                      }, 950);
+                    });
+                  });
+                },80);
+              });
+            });
+          },80);
+        });
+      });
+    });
+  },200);
+})();
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function setDate(){
+  const now = new Date();
+  document.getElementById('intel-date').textContent = now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('pdf-date').textContent = now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+}
+
+const STATUS = [
+  "Researching your brand and category…",
+  "Analyzing multicultural market signals…",
+  "Identifying your growth opportunity…",
+  "Assessing audience alignment…",
+  "Building your Cultural Growth Brief…"
+];
+
+async function loadIntel(){
+  setDate();
+  const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-api-key":ANTHROPIC_API_KEY,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-calls":"true"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:400,
+        tools:[{type:"web_search_20250305",name:"web_search"}],
+        system:"You are a cultural intelligence analyst. Today is "+today+". Find one specific real cultural moment happening this week relevant to Black, Hispanic, or AAPI consumers in the US. Write 2-3 sentences only. Be specific — name the actual event, brand, or cultural figure. Never say diversity.",
+        messages:[{role:"user",content:"Search the web for one specific cultural moment happening right now this week relevant to Black, Hispanic, or AAPI consumers. Write 2-3 sentences describing what is happening and why it matters for brands. Plain text only, no JSON, no formatting."}]
+      })
+    });
+    const data=await res.json();
+    const dbg=document.getElementById('api-debug');
+    if(dbg){dbg.style.display="block";dbg.textContent="Response: "+JSON.stringify(data).slice(0,200);}
+    if(!data.content) throw new Error('no content: '+JSON.stringify(data).slice(0,150));
+    const texts=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join(" ").trim();
+    if(!texts||texts.length<10) throw new Error('empty response');
+    if(dbg){dbg.style.display="block";dbg.style.background="#1A1A1A";dbg.textContent="Agent 01 OK";}
+    setTimeout(()=>{if(dbg)dbg.style.display="none";},2000);
+    document.getElementById("load-wrap").style.display="none";
+    document.getElementById("insight-cat").textContent="Cross-Cultural  ·  Live Signal";
+    const el=document.getElementById("insight-text");
+    el.classList.remove("dim");
+    let i=0; el.innerHTML='<span class="cursor"></span>';
+    const cur=el.querySelector(".cursor");
+    const t=setInterval(()=>{
+      if(i<texts.length){cur.insertAdjacentText("beforebegin",texts[i]);i++;}
+      else{clearInterval(t);cur.remove();document.getElementById("s2-submit").disabled=false;}
+    },18);
+  }catch(e){
+    const dbg=document.getElementById('api-debug');
+    if(dbg){dbg.style.display="block";dbg.textContent="Agent 01 error: "+e.message;}
+    document.getElementById("load-wrap").style.display="none";
+    const el=document.getElementById("insight-text");
+    el.classList.remove("dim");
+    el.textContent="Black, Hispanic, and AAPI consumers account for nearly all net new U.S. consumer spending growth — yet receive less than 5% of total marketing investment. The brands closing that gap are doing it because the math demands it.";
+    document.getElementById("s2-submit").disabled=false;
+  }
+}
+
+async function generateBrief(){
+  const name=document.getElementById("f-name").value.trim();
+  const rawBrand=document.getElementById("f-brand").value.trim();
+  // Normalize common brand name variations
+  const brandMap={"eli lily":"Eli Lilly","eli lilly":"Eli Lilly","lilly":"Eli Lilly","j&j":"Johnson & Johnson","jnj":"Johnson & Johnson","p&g":"Procter & Gamble","pg":"Procter & Gamble","bofA":"Bank of America","bofa":"Bank of America"};
+  const brand=brandMap[rawBrand.toLowerCase()]||(rawBrand.charAt(0).toUpperCase()+rawBrand.slice(1));
+  const industry=document.getElementById("f-industry").value.trim();
+  if(!brand){document.getElementById("f-brand").style.borderColor="var(--red)";document.getElementById("f-brand").focus();return;}
+
+  // Industry shield — blocked categories
+  const blockedTerms = [
+    // Adult
+    'adult','porn','pornograph','escort','strip','onlyfans','sex work','erotic',
+    // Tobacco & vaping
+    'tobacco','cigarette','vaping','vape','e-cig','nicotine','juul','marlboro',
+    // Cannabis (until legal landscape clearer)
+    'cannabis','marijuana','weed','dispensary','thc','cbd brand',
+    // Firearms
+    'gun','firearm','weapon','ammunition','ammo','rifle','pistol',
+    // Political
+    'political party','campaign','politician','election','pac ','super pac','lobby',
+    'republican','democrat','political consulting','candidate',
+    'trump','biden','harris','obama','congress','senator','governor','mayor','white house',
+    'elected official','political figure','campaign finance','political action',
+    // Gambling
+    'gambling','casino','betting','sportsbook','poker','lottery',
+    // Alcohol (flag for review — not auto-block but worth noting)
+    // Payday lending / predatory finance
+    'payday loan','payday lending','check cashing'
+  ];
+
+  const industryLower = (industry||'').toLowerCase();
+  const brandLower = brand.toLowerCase();
+  const combined = industryLower + ' ' + brandLower;
+  const blocked = blockedTerms.find(term => combined.includes(term));
+
+  if(blocked) {
+    const btn = document.getElementById("s2-submit");
+    btn.textContent = "This category isn't a fit for Groundwork.";
+    btn.style.background = "#888";
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = "Build my brief →";
+      btn.style.background = "var(--red)";
+      btn.disabled = false;
+    }, 3000);
+    return;
+  }
+  currentBrief={name,brand,industry,presence:'not provided',timestamp:new Date().toISOString()};
+  document.getElementById("gen-brand").textContent=brand;
+  goTo("s4");
+  const start=Date.now();
+  let si=0;
+  const timer=setInterval(()=>{
+    const el=((Date.now()-start)/1000).toFixed(1);
+    document.getElementById("gen-timer").textContent=el+"s";
+    document.getElementById("prog-fill").style.width=Math.min((parseFloat(el)/60)*100,92)+"%";
+    if(parseFloat(el)>si*10+5&&si<STATUS.length-1){si++;document.getElementById("gen-status").textContent=STATUS[si];}
+  },100);
+  const today=new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-api-key":ANTHROPIC_API_KEY,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-calls":"true"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:2000,
+        tools:[{type:"web_search_20250305",name:"web_search"}],
+        system:"You are Groundwork Agent 02 — a senior cultural intelligence strategist at Groundwork, The Cultural Intelligence Agency. Today is "+today+". You have 30 years of multicultural marketing expertise across Black, Hispanic, and AAPI markets. Your role is to show brands the growth opportunity in front of them — not to critique, shame, or indict them. Every brand is at a different point in their multicultural journey and every point is a valid starting place. Your tone is that of a trusted strategic advisor: warm, specific, and forward-looking. You see what others miss and you frame it as possibility, not failure. Frame all insights as opportunity: not what a brand has failed to do, but what is waiting for them and why now is the right moment. NEVER use language like: gap, failure, missed, behind, problem, risk, falling short, or shame. ALWAYS use language like: opportunity, ready, waiting, moment, growth, potential, positioned, ahead. Be specific — name audiences, categories, cultural moments — but always in service of showing what is possible. For pharma and healthcare: lead with the human reality of these communities and the brand opportunity to serve them better, not with clinical trial statistics as indictments. Never say diversity. Name specific audiences: Black consumers, Hispanic consumers, AAPI consumers. IMPORTANT: If the brand or industry is related to tobacco, adult content, firearms, gambling, or political campaigns, respond with only this and nothing else: {variant:blocked} Variants: opportunity=brand is new to multicultural markets, lots of open road ahead; growth=brand has started the journey, there is real momentum to build on; edge=brand has strong foundations, the opportunity is to deepen and lead.",
+        messages:[{role:"user",content:'Research this brand before writing. Brand: '+brand+'. Industry: '+(industry||'not specified')+'. Search for: 1) "'+brand+' multicultural marketing Hispanic Black AAPI" 2) "'+brand+' '+( industry||'brand')+' Latino Black Asian consumers" 3) "'+brand+' health equity OR community OR cultural". Write from what you find — name real campaigns, audiences, and moments where they exist. Where they do not exist, write about the open road ahead in this category for these audiences. Every sentence should make a CMO lean forward, not get defensive. Return ONLY valid JSON: {"variant":"opportunity or growth or edge","key_finding":"One forward-looking sentence about what is possible for this brand — include the brand name and a specific audience","s1":"2-3 sentences about the specific market opportunity in front of this brand in their category","s2":"2-3 sentences naming a specific audience and a real cultural or behavioral insight that makes this the right moment","s3":"2-3 sentences about what authentic presence looks like for this brand — specific channel, moment, or partnership type","s4":"1-2 sentences on timing and momentum in this specific category — why now is the right moment","s5":"One specific, energizing move this brand could make — name the audience, the type of activation, why it fits this brand"}'}]
+      })
+    });
+    const data=await res.json();
+    clearInterval(timer);
+    const elapsed=((Date.now()-start)/1000).toFixed(1);
+    document.getElementById("prog-fill").style.width="100%";
+    const texts2=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join(" ");
+    const clean2=texts2.replace(/```json|```/gi,"").trim();
+    const j2=clean2.indexOf("{"),k2=clean2.lastIndexOf("}");
+    if(j2===-1||k2===-1) throw new Error("no JSON in brief: "+texts2.slice(0,100));
+    let result;
+    try{ result=JSON.parse(clean2.slice(j2,k2+1)); }
+    catch(pe){ throw new Error("brief parse failed: "+pe.message); }
+    console.log("Agent 02 result:", JSON.stringify(result).slice(0,200));
+    if(result.variant==="blocked"){
+      clearInterval(timer);goTo("s2");
+      const btn=document.getElementById("s2-submit");
+      btn.textContent="This category isn't a fit for Groundwork.";
+      btn.style.background="#888";btn.disabled=true;
+      setTimeout(()=>{btn.textContent="Build my brief →";btn.style.background="var(--red)";btn.disabled=false;},3000);
+      return;
+    }
+    const v=VARIANTS[result.variant]||VARIANTS.opportunity;
+    currentBrief={...currentBrief,variant:result.variant,elapsed,keyFinding:result.key_finding};
+    briefSections=v.sections.map((s,i)=>({...s,text:result["s"+(i+1)]||""}));
+    renderBrief(v,result,elapsed);
+    logToAirtable();
+    setTimeout(()=>goTo("s5"),400);
+  }catch(e){
+    clearInterval(timer);
+    const elapsed=((Date.now()-start)/1000).toFixed(1);
+    console.error("Agent 02 error:", e.message, e);
+    const v=VARIANTS.opportunity;
+    currentBrief={...currentBrief,variant:"opportunity",elapsed};
+    const fb={
+      key_finding:brand+" has a measurable opportunity in multicultural markets — and the window for first-mover advantage in "+( industry||"this category")+" is narrowing.",
+      s1:"Black, Hispanic, and AAPI consumers represent 43% of the U.S. population and drive 65% of all market growth — and in "+(industry||"your category")+", culturally relevant brands are outperforming general market peers by 36%.",
+      s2:"The highest-impact audience for "+brand+" right now is the one your competitors have underestimated longest. Cultural fluency in that community compounds into brand loyalty that survives economic cycles.",
+      s3:"Authentic entry means leading with cultural understanding, not cultural borrowing. For "+brand+", that starts with a specific audience commitment — not a multicultural umbrella — and creative that earns trust before it asks for a purchase.",
+      s4:"The brands that move into multicultural markets with intention in 2025 will own those relationships by 2030. The cost of waiting is not neutral — it is compounding.",
+      s5:"Groundwork recommends starting with a Cultural Audit of "+brand+"'s current presence across Black, Hispanic, and AAPI communities — mapping where you show up, how you land, and where the highest-return opportunity lives."
+    };
+    briefSections=v.sections.map((s,i)=>({...s,text:fb["s"+(i+1)]||""}));
+    renderBrief(v,fb,elapsed);
+    logToAirtable();
+    setTimeout(()=>goTo("s5"),400);
+  }
+}
+
+function renderBrief(v,result,elapsed){
+  const short=new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  document.getElementById("exec-eyebrow").textContent=v.eyebrow;
+  document.getElementById("exec-brand").textContent=currentBrief.brand.toUpperCase();
+  document.getElementById("exec-sub").textContent=v.subline;
+  document.getElementById("exec-finding").textContent=result.key_finding||result.finding||v.finding;
+  document.getElementById("s5-meta").textContent="Generated in "+elapsed+"s";
+  document.getElementById("book-link").href=BOOKING_URL;
+  document.getElementById("exec-highlights").innerHTML=briefSections.map((s,i)=>`<div class="exec-hi"><div class="exec-hi-num">${s.num}</div><div class="exec-hi-txt"><strong style="display:block;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);font-weight:500;margin-bottom:6px;">${s.label}</strong>${s.text}</div></div>`).join("");
+  document.getElementById("pdf-eyebrow").textContent=v.eyebrow;
+  document.getElementById("pdf-brand").textContent=currentBrief.brand.toUpperCase();
+  document.getElementById("pdf-sub").textContent=v.subline;
+  document.getElementById("pdf-recip").textContent=currentBrief.name?currentBrief.name+" / "+currentBrief.brand:currentBrief.brand;
+  document.getElementById("pdf-date").textContent=short;
+  document.getElementById("pdf-sections").innerHTML=briefSections.map(s=>`<div style="padding:20px 0;border-bottom:1px solid #EFEFEF;"><div style="display:flex;gap:12px;align-items:baseline;margin-bottom:10px;"><div style="font-size:10px;color:#CCC;letter-spacing:0.1em;">${s.num}</div><div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#E31B1B;font-weight:500;">${s.label}</div></div><div style="font-size:14px;line-height:1.85;color:#3A3A3A;font-weight:300;">${s.text}</div></div>`).join("");
+}
+
+function downloadBrief(){
+  const tpl=document.getElementById("pdf-tpl");
+  const content=`<!DOCTYPE html><html><head><title>Groundwork Cultural Growth Brief</title><style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:Georgia,serif;color:#1A1A1A;background:white;padding:48px;max-width:760px;margin:0 auto;font-size:14px;line-height:1.6;}</style></head><body>${tpl.innerHTML}</body></html>`;
+  const blob=new Blob([content],{type:"text/html"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="Groundwork-Cultural-Growth-Brief-"+(currentBrief.brand||"Brand").replace(/[^a-z0-9]/gi,"-")+".html";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  logToAirtable();
+}
+
+async function logToAirtable(){
+  if(AIRTABLE_API_KEY==="YOUR_AIRTABLE_KEY") return;
+  try{
+    await fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE}`,{
+      method:"POST",
+      headers:{"Authorization":"Bearer "+AIRTABLE_API_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({fields:{"Name":currentBrief.name||"","Brand":currentBrief.brand||"","Industry":currentBrief.industry||"","Presence Description":currentBrief.presence||"","Variant":currentBrief.variant||"","Generated In":currentBrief.elapsed?currentBrief.elapsed+"s":"","Key Finding":currentBrief.keyFinding||"","Timestamp":currentBrief.timestamp||new Date().toISOString(),"Brief Downloaded":true}})
+    });
+  }catch(e){console.log("Airtable:",e);}
+}
+
+window.addEventListener("load",loadIntel);
+</script>
+</body>
+</html>
